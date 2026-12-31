@@ -5,6 +5,7 @@ Linux hardening
 - sudo
 - sysctls
 - udev
+- docker & podman
 
 Sources:
 - https://docs.kernel.org/admin-guide/sysctl/

@@ -1,0 +1,28 @@
+---
+- name: Copy daemon.json
+  copy:
+    src: docker/daemon.json
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart docker
+
+- name: Copy seccomp profile
+  copy:
+    src: hardened-seccomp.json
+    dest: /etc/docker/seccomp.json
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart docker
+
+- name: Copy sysctl files
+  copy:
+    src: "sysctl.d/{{ item }}"
+    dest: "/etc/sysctl.d/{{ item }}"
+    owner: root
+    group: root
+    mode: "0600"
+  loop:
+    - 99-docker.conf
