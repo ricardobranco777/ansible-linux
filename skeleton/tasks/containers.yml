@@ -11,6 +11,12 @@
   changed_when: false
   failed_when: false
 
+- name: Detect containerd
+  shell: command -v containerd
+  register: containerd_path
+  changed_when: false
+  failed_when: false
+
 - include_tasks: docker.yml
   when: dockerd_path.rc == 0
 

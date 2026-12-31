@@ -35,3 +35,13 @@
     mode: '0644'
   when: dockerd_path.rc == 0 and docker_fstype.stdout == 'zfs'
   notify: Restart docker
+
+- name: Check if /var/lib/containerd is a ZFS dataset
+  command: findmnt -n -o FSTYPE --mountpoint /var/lib/containerd
+  register: containerd_fstype
+  changed_when: false
+  failed_when: false
+
+- name: Configure containerd to use the ZFS snapshotter
+  include_tasks: containerd-zfs.yml
+  when: containerd_path.rc == 0 and containerd_fstype.stdout == 'zfs'

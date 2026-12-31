@@ -1,0 +1,7 @@
+{% if containerd_config_version >= 3 %}
+[plugins.'io.containerd.cri.v1.images']
+  snapshotter = "zfs"
+{% else %}
+[plugins."io.containerd.grpc.v1.cri".containerd]
+  snapshotter = "zfs"
+{% endif %}
