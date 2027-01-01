@@ -1,4 +1,18 @@
 ---
+- name: Create /etc/containers/containers.conf.d
+  file:
+    path: /etc/containers/containers.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Detect Podman
+  shell: command -v podman
+  register: podman_path
+  changed_when: false
+  failed_when: false
+
 # https://github.com/podman-container-tools/podman/discussions/20718
 - name: Configure podman interface for IPv6
   shell: |
@@ -7,6 +21,7 @@
     tee /etc/containers/networks/podman.json
   args:
     creates: /etc/containers/networks/podman.json
+  when: podman_path.rc == 0
 
 - name: Copy seccomp profile
   copy:

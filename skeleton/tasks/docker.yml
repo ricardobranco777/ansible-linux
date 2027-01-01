@@ -1,4 +1,12 @@
 ---
+- name: Create /etc/docker
+  file:
+    path: /etc/docker
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
 - name: Copy daemon.json
   copy:
     src: docker/daemon.json
@@ -6,7 +14,6 @@
     owner: root
     group: root
     mode: '0644'
-  notify: Restart docker
 
 - name: Copy seccomp profile
   copy:
@@ -15,7 +22,6 @@
     owner: root
     group: root
     mode: '0644'
-  notify: Restart docker
 
 - name: Copy sysctl files
   copy:
